@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yah ini</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (editorial serif), Space Grotesk (modern UI), Inter (clean body), JetBrains Mono (subtle metadata) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        abyss: '#000000',
+                        obsidian: '#0a0a0a',
+                        surface: '#111111',
+                        hairline: '#262626',
+                        muted: '#71717a',
+                        silver: '#a1a1aa',
+                        pure: '#ffffff'
+                    },
+                    fontFamily: {
+                        editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                        sans: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Pure matte black atmosphere */
+        body {
+            background-color: #000000;
+            color: #e4e4e7;
+            overflow-x: hidden;
+        }
+
+        /* Subtle film grain for tactile editorial depth */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* Minimalist card styling with crisp hairline borders */
+        .mono-card {
+            background-color: #0a0a0a;
+            border: 1px solid #1f1f1f;
+            transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .mono-card:hover {
+            border-color: #404040;
+            background-color: #0f0f0f;
+            transform: translateY(-2px);
+        }
+
+        /* Minimalist horizontal divider */
+        .hairline-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #262626 15%, #262626 85%, transparent);
+        }
+
+        /* Scroll reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Monochrome equalizer bars */
+        .eq-bar {
+            width: 2px;
+            background: #ffffff;
+            animation: eqPulse 0.85s ease-in-out infinite alternate;
+        }
+        .eq-paused .eq-bar {
+            animation-play-state: paused;
+            height: 3px !important;
+            opacity: 0.4;
+        }
+        @keyframes eqPulse {
+            0% { height: 3px; }
+            100% { height: 18px; }
+        }
+
+        /* Sleek monochrome scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #52525b;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-white selection:text-black">
+
+    <!-- Hidden file input for changing profile photo -->
+    <input type="file" id="avatarInput" accept="image/*" class="hidden">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-black/80 backdrop-blur-md border-b border-[#1f1f1f]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <!-- Brand / Monogram -->
+            <a href="#profil" class="flex items-center gap-3 group">
+                <span class="w-7 h-7 rounded-full border border-zinc-700 bg-obsidian flex items-center justify-center text-[11px] font-display font-semibold text-white group-hover:bg-white group-hover:text-black transition-all duration-300">
+                    SN
+                </span>
+                <span class="font-display tracking-[0.18em] text-xs sm:text-sm font-medium text-white uppercase">
+                    Sania
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 font-mono text-[11px] tracking-[0.15em] uppercase">
+                <a href="#profil" class="text-silver hover:text-white transition-colors">
+                    Profil
+                </a>
+                <a href="#arsip" class="text-silver hover:text-white transition-colors">
+                    Arsip
+                </a>
+                <a href="#musik" class="text-silver hover:text-white transition-colors">
+                    Musik
+                </a>
+                <a href="#guestbook" class="px-4 py-1.5 rounded-full border border-zinc-700 text-white hover:bg-white hover:text-black transition-all duration-300">
+                    Open Letters
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2 text-silver hover:text-white transition-colors">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-black/95 border-b border-[#1f1f1f] px-6 py-5 font-mono text-xs uppercase tracking-widest">
+            <div class="flex flex-col gap-4">
+                <a href="#profil" class="mobile-link py-1 text-silver hover:text-white">Profil</a>
+                <a href="#arsip" class="mobile-link py-1 text-silver hover:text-white">Project</a>
+                <a href="#musik" class="mobile-link py-1 text-silver hover:text-white">Music</a>
+                <a href="#guestbook" class="mobile-link py-1 text-white font-medium">Open Letters</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="pt-16">
+
+        <!-- 1. HERO / PROFILE SECTION -->
+        <section id="profil" class="min-h-[88vh] flex items-center justify-center px-5 sm:px-8 py-20 lg:py-28">
+            <div class="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left: Profile Avatar Frame (Clickable to upload custom photo) -->
+                <div class="lg:col-span-5 flex flex-col items-center lg:items-start">
+                    <div class="relative group cursor-pointer" onclick="document.getElementById('avatarInput').click()" title="Klik untuk ganti foto profil">
+                        <div class="w-56 h-64 sm:w-64 sm:h-72 p-2 bg-obsidian border border-[#262626] rounded-2xl overflow-hidden transition-all duration-500 group-hover:border-zinc-500">
+                            <img 
+                                id="profileAvatar"
+                                src="https://placehold.co/500x600/0a0a0a/a1a1aa?text=FOTO+PROFIL" 
+                                onerror="this.src='https://placehold.co/500x600/0a0a0a/ffffff?text=PROFIL'"
+                                alt="Foto Profil" 
+                                class="w-full h-full object-cover rounded-xl grayscale contrast-110 group-hover:grayscale-0 transition-all duration-700"
+                            >
+                            <!-- Hover overlay hint -->
+                            <div class="absolute inset-2 rounded-xl bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-center p-4">
+                                <i class="fa-solid fa-arrow-up-from-bracket text-white text-lg mb-2"></i>
+                                <span class="font-mono text-[11px] uppercase tracking-widest text-white">Ganti Foto</span>
+                                <span class="text-[11px] text-silver mt-1">Pilih dari perangkat</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Status Dot -->
+                    <div class="mt-5 flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-obsidian border border-[#1f1f1f] font-mono text-[11px] text-silver">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-60"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+                        </span>
+                        <span>eh iya on<span class="text-zinc-600 mx-1">/</span> <span class="text-white">Anu mas</span></span>
+                    </div>
+                </div>
+
+                <!-- Right: Profile Intro & Quick Navigation -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <p class="font-mono text-[11px] tracking-[0.25em] uppercase text-muted mb-4">
+                        SLICE OF MY LIFE
+                    </p>
+                    <h1 class="font-editorial text-6xl sm:text-7xl lg:text-8xl font-normal text-white tracking-tight leading-[0.95] mb-5">
+                        Amalia Sania
+                    </h1>
+                    <p class="font-display text-xs sm:text-sm tracking-[0.2em] uppercase text-silver mb-7">
+                        powerlifting <span class="text-zinc-600 mx-2">/</span> technology <span class="text-zinc-600 mx-2">/</span> music
+                    </p>
+                    <p class="text-silver text-sm sm:text-base leading-relaxed max-w-lg mx-auto lg:mx-0 mb-10 font-light">
+                        A personal space for everything I enjoy, create, and collect. From technology and music to photography, games, and little pieces of my everyday life.
+                    </p>
+
+                    <!-- Quick Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                        <a href="#arsip" class="px-7 py-3 rounded-full bg-white text-black hover:bg-zinc-200 font-mono text-[11px] font-medium uppercase tracking-widest transition-all duration-300">
+                            LIAT MY KONTEN GWA
+                        </a>
+                        <a href="#musik" class="px-7 py-3 rounded-full bg-transparent text-white hover:bg-zinc-900 font-mono text-[11px] uppercase tracking-widest border border-[#262626] hover:border-zinc-500 transition-all duration-300 flex items-center gap-2">
+                            <i class="fa-solid fa-play text-[9px]"></i>
+                            CARI SUWARA LO
+                        </a>
+                    </div>
+
+                    <!-- Subtle Stats -->
+                    <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-[#1f1f1f] max-w-sm mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-display text-xl sm:text-2xl font-medium text-white">06</div>
+                            <div class="font-mono text-[10px] uppercase tracking-widest text-muted mt-0.5">Arsip</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-xl sm:text-2xl font-medium text-white">04</div>
+                            <div class="font-mono text-[10px] uppercase tracking-widest text-muted mt-0.5">Trek</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-xl sm:text-2xl font-medium text-white">2026</div>
+                            <div class="font-mono text-[10px] uppercase tracking-widest text-muted mt-0.5">Edisi</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Hairline Divider -->
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="hairline-divider"></div>
+        </div>
+
+        <!-- 2. CONTENT GRID / ARCHIVE SECTION -->
+        <section id="arsip" class="max-w-6xl mx-auto px-5 sm:px-8 py-24 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                <div>
+                    <p class="font-mono text-[11px] tracking-[0.25em] uppercase text-muted mb-2">project</p>
+                    <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-white">Arsip &amp; Konten</h2>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-wider" id="filterButtons">
+                    <button data-filter="all" class="filter-btn px-4 py-2 rounded-full bg-white text-black border border-white transition-all duration-300">
+                        All
+                    </button>
+                    <button data-filter="karya" class="filter-btn px-4 py-2 rounded-full bg-transparent text-silver border border-[#262626] hover:border-zinc-500 hover:text-white transition-all duration-300">
+                        Project
+                    </button>
+                    <button data-filter="catatan" class="filter-btn px-4 py-2 rounded-full bg-transparent text-silver border border-[#262626] hover:border-zinc-500 hover:text-white transition-all duration-300">
+                        Games
+                    </button>
+                    <button data-filter="koleksi" class="filter-btn px-4 py-2 rounded-full bg-transparent text-silver border border-[#262626] hover:border-zinc-500 hover:text-white transition-all duration-300">
+                        Achievments
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Cards Container -->
+            <div id="contentGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards rendered via JS -->
+            </div>
+        </section>
+
+        <!-- Hairline Divider -->
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="hairline-divider"></div>
+        </div>
+
+        <!-- 3. MUSIC PLAYER / PLAYLIST SECTION -->
+        <section id="musik" class="max-w-5xl mx-auto px-5 sm:px-8 py-24 reveal">
+            <div class="text-center mb-14">
+                <p class="font-mono text-[11px] tracking-[0.25em] uppercase text-muted mb-2">music</p>
+                <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-white mb-3">My Playlist</h2>
+                <p class="text-silver text-sm font-light max-w-md mx-auto">
+                    yang penting enak ditelinga
+                </p>
+            </div>
+
+            <!-- Spotify Dark Minimalist Player -->
+<div class="w-full max-w-2xl mx-auto border border-zinc-800 bg-black p-4 rounded-xl">
+  <iframe
+    style="border-radius: 12px"
+    src="https://open.spotify.com/embed/playlist/6taHBT1vAj6yK3pGkOEc2n?utm_source=generator&theme=0"
+    width="100%"
+    height="380"
+    frameBorder="0"
+    allowfullscreen=""
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy">
+  </iframe>
+
+  <div class="mt-4 flex justify-end">
+    <a
+      href="https://open.spotify.com/playlist/6taHBT1vAj6yK3pGkOEc2n?si=Ji1r2aPESdK3BxiGDj-0HA"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 text-xs font-mono tracking-wider uppercase text-zinc-400 hover:text-white border border-zinc-800 hover:border-zinc-500 px-4 py-2 rounded-full transition-colors">
+      Buka di Spotify →
+    </a>
+  </div>
+</div>
+        </section>
+
+        <!-- Hairline Divider -->
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="hairline-divider"></div>
+        </div>
+
+        <!-- 4. CONTACT / SOCIAL & GUESTBOOK SECTION -->
+        <section id="guestbook" class="max-w-5xl mx-auto px-5 sm:px-8 py-24 reveal">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+                
+                <!-- Social Links -->
+                <div class="md:col-span-5">
+                    <p class="font-mono text-[11px] tracking-[0.25em] uppercase text-muted mb-2">FIND ME ELSEWHERE</p>
+                    <h2 class="font-editorial text-4xl font-normal text-white mb-4">Sosmed</h2>
+                    <p class="text-silver text-sm font-light leading-relaxed mb-8">
+                        AYO MUTUAL WOI
+                    </p>
+
+                    <div class="space-y-3">
+                        <a href="https://www.instagram.com/berakcuking/" target="_blank" rel="noopener noreferrer" class="mono-card rounded-xl px-5 py-3.5 flex items-center justify-between group">
+                            <div class="flex items-center gap-3.5">
+                                <i class="fa-brands fa-instagram text-base text-silver group-hover:text-white transition-colors"></i>
+                                <span class="font-display text-sm text-white">Instagram</span>
+                            </div>
+                            <span class="font-mono text-[11px] text-muted group-hover:text-silver transition-colors">@berakcuking</span>
+                        </a>
+                        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="mono-card rounded-xl px-5 py-3.5 flex items-center justify-between group">
+                            <div class="flex items-center gap-3.5">
+                                <i class="fa-brands fa-discord text-base text-silver group-hover:text-white transition-colors"></i>
+                                <span class="font-display text-sm text-white">Discord</span>
+                            </div>
+                            <span class="font-mono text-[11px] text-muted group-hover:text-silver transition-colors">rinsodetol</span>
+                        </a>
+                        <a href="https://github.com/rinso-detol" target="_blank" rel="noopener noreferrer" class="mono-card rounded-xl px-5 py-3.5 flex items-center justify-between group">
+                            <div class="flex items-center gap-3.5">
+                                <i class="fa-brands fa-github text-base text-silver group-hover:text-white transition-colors"></i>
+                                <span class="font-display text-sm text-white">GitHub</span>
+                            </div>
+                            <span class="font-mono text-[11px] text-muted group-hover:text-silver transition-colors">@rinso-detol</span>
+                        </a>
+                        <a href="https://www.reddit.com/user/rinsodetol/" target="_blank" rel="noopener noreferrer" class="mono-card rounded-xl px-5 py-3.5 flex items-center justify-between group">
+                            <div class="flex items-center gap-3.5">
+                                <i class="fa-brands fa-reddit text-base text-silver group-hover:text-white transition-colors"></i>
+                                <span class="font-display text-sm text-white">Reddit</span>
+                            </div>
+                            <span class="font-mono text-[11px] text-muted group-hover:text-silver transition-colors">rinsodetol</span>
+                        </a>
+                    </div>
+                </div>
+
+                
+<div class="md:col-span-7">
+  <div class="rounded-2xl bg-black border border-[#1f1f1f] p-6 sm:p-8">
+    <h3 class="font-display text-lg font-medium text-white mb-1">Open Letters</h3>
+    <p class="text-zinc-400 text-xs mb-6 font-mono">pesan &amp; kesan</p>
+
+    <form id="guestbookForm" class="space-y-4" novalidate>
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <label for="guestName" class="block font-mono text-[10px] uppercase tracking-widest text-zinc-300">
+            Nama / Alias <span class="text-zinc-500">(Opsional)</span>
+          </label>
+          <span id="guestNameCount" class="font-mono text-[10px] text-zinc-500">0 / 40</span>
+        </div>
+        <input
+          type="text"
+          id="guestName"
+          maxlength="40"
+          placeholder="Contoh: Arga / Anonim"
+          class="w-full rounded-lg bg-black border border-[#1f1f1f] px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500 transition-colors"
+        />
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <label for="guestMessage" class="block font-mono text-[10px] uppercase tracking-widest text-zinc-300">
+            Pesan
+          </label>
+          <span id="guestMessageCount" class="font-mono text-[10px] text-zinc-500">0 / 400</span>
+        </div>
+        <textarea
+          id="guestMessage"
+          rows="3"
+          maxlength="400"
+          required
+          placeholder="Tulis pesan singkat..."
+          class="w-full rounded-lg bg-black border border-[#1f1f1f] px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500 transition-colors resize-none"
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        id="guestbookSubmitBtn"
+        class="w-full py-3 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 disabled:cursor-not-allowed text-black font-mono text-xs font-medium uppercase tracking-widest transition-all duration-200"
+      >
+        Submit
+      </button>
+    </form>
+
+    <div
+      id="guestbookNotice"
+      role="status"
+      aria-live="polite"
+      class="hidden mt-4 p-3 rounded-lg bg-black border border-[#1f1f1f] font-mono text-xs text-zinc-200"
+    ></div>
+
+    <div class="mt-7 pt-6 border-t border-[#1f1f1f]">
+      <div class="font-mono text-[10px] uppercase tracking-widest text-zinc-500 mb-3">new</div>
+      <div id="guestbookEntries" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+        <div class="p-3.5 rounded-lg bg-black border border-[#1f1f1f] text-xs font-mono text-zinc-500">
+          Memuat pesan...
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-[#1f1f1f] bg-black py-10 px-5 text-center">
+        <div class="max-w-5xl mx-auto">
+            <p class="font-mono text-[11px] text-muted tracking-widest uppercase">
+                &copy; 2026 <span class="text-white">AMALIA SANIA</span> &mdash; slice of my life
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== CONTENT DETAIL MODAL ==================== -->
+    <div id="contentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <div class="bg-obsidian border border-[#262626] rounded-2xl max-w-lg w-full p-6 sm:p-8 relative">
+            <button id="closeModalBtn" aria-label="Tutup" class="absolute top-5 right-5 text-muted hover:text-white transition-colors text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modalCategory" class="inline-block font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded-full border border-[#262626] text-silver mb-4">
+                Kategori
+            </span>
+            <h3 id="modalTitle" class="font-display text-2xl font-medium text-white mb-1">Judul Konten</h3>
+            <p id="modalDate" class="font-mono text-[11px] text-muted mb-5">Tanggal</p>
+            <div class="w-full h-48 mb-5 overflow-hidden rounded-xl border border-[#1f1f1f]">
+                <img id="modalImage" src="" alt="" class="w-full h-full object-cover grayscale contrast-110">
+            </div>
+            <p id="modalDescription" class="text-silver text-sm font-light leading-relaxed mb-7">
+                Deskripsi lengkap konten.
+            </p>
+            <button id="closeModalBtnBottom" class="w-full py-2.5 rounded-lg border border-[#262626] hover:border-white text-white font-mono text-xs uppercase tracking-widest transition-colors">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. Sample Content Data (Easy to customize)
+        const contentItems = [
+            {
+                id: 1,
+                title: "Monolith Study 01",
+                category: "karya",
+                date: "18 Des 2026",
+                image: "https://placehold.co/600x400/0f0f0f/a1a1aa?text=MONOLITH+01",
+                excerpt: "Eksplorasi komposisi arsitektur brutalist dengan pencahayaan minim dan kontras tinggi.",
+                fullText: "Fokus utama pada seri visual ini adalah kesederhanaan bentuk geometris, bayangan tajam, dan penggunaan ruang kosong yang lega agar objek utama terasa lebih tenang."
+            },
+            {
+                id: 2,
+                title: "Catatan Tengah Malam",
+                category: "catatan",
+                date: "14 Des 2026",
+                image: "https://placehold.co/600x400/0a0a0a/71717a?text=NOTES+04",
+                excerpt: "Tentang kenapa keheningan dan lagu bertempo lambat selalu terasa pas saat hujan.",
+                fullText: "Ada waktu di mana tidak melakukan apa-apa dan sekadar mendengarkan musik instrumental justru membantu merapikan pikiran yang terlalu penuh."
+            },
+            {
+                id: 3,
+                title: "Arsip Analog Hitam",
+                category: "koleksi",
+                date: "09 Des 2026",
+                image: "https://placehold.co/600x400/111111/d4d4d8?text=ANALOG+ARCHIVE",
+                excerpt: "Kumpulan benda fisik serba hitam yang sering dipakai untuk aktivitas harian.",
+                fullText: "Mulai dari kaset pita, buku catatan polos, sampai kamera saku lawas. Memilih warna monokrom membuat semuanya terasa lebih konsisten dan tak lekang waktu."
+            },
+            {
+                id: 4,
+                title: "Tipografi & Ruang",
+                category: "karya",
+                date: "02 Des 2026",
+                image: "https://placehold.co/600x400/0d0d0d/ffffff?text=TYPOGRAPHY",
+                excerpt: "Latihan tata letak poster editorial menggunakan perpaduan serif dan sans-serif bersih.",
+                fullText: "Menjaga hierarki visual hanya dengan ukuran huruf, ketebalan garis tipis, dan jarak antar elemen tanpa perlu warna mencolok."
+            },
+            {
+                id: 5,
+                title: "Kaset Pita Pilihan",
+                category: "koleksi",
+                date: "27 Nov 2026",
+                image: "https://placehold.co/600x400/0a0a0a/a1a1aa?text=CASSETTE",
+                excerpt: "Beberapa rilisan fisik musik gelap yang masih sering diputar di meja kerja.",
+                fullText: "Meskipun streaming lebih praktis, sensasi membuka sampul kaset dan memutarnya secara manual tetap punya daya tarik tersendiri."
+            },
+            {
+                id: 6,
+                title: "Rekomendasi Film Monokrom",
+                category: "catatan",
+                date: "20 Nov 2026",
+                image: "https://placehold.co/600x400/121212/71717a?text=CINEMA",
+                excerpt: "Tiga judul film dengan sinematografi gelap yang cocok ditonton di akhir pekan.",
+                fullText: "Setiap film dipilih karena komposisi gambarnya yang kuat, alur cerita yang tenang, dan atmosfer yang melekat lama setelah selesai ditonton."
+            }
+        ];
+
+        // 2. Render Content Grid & Filter Logic
+        const contentGrid = document.getElementById('contentGrid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        function renderContent(filter = 'all') {
+            contentGrid.innerHTML = '';
+            const filtered = filter === 'all' 
+                ? contentItems 
+                : contentItems.filter(item => item.category === filter);
+
+            filtered.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'mono-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group';
+                card.innerHTML = `
+                    <div class="relative h-48 overflow-hidden border-b border-[#1f1f1f]">
+                        <img 
+                            src="${item.image}" 
+                            onerror="this.src='https://placehold.co/600x400/0a0a0a/ffffff?text=ARSIP'"
+                            alt="${item.title}" 
+                            class="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                        >
+                        <span class="absolute top-3.5 left-3.5 bg-black/80 backdrop-blur-sm border border-[#262626] rounded-full px-3 py-0.5 font-mono text-[10px] uppercase tracking-widest text-silver">
+                            ${item.category}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="font-mono text-[10px] text-muted mb-2">${item.date}</div>
+                        <h3 class="font-display text-lg font-medium text-white group-hover:text-zinc-200 transition-colors mb-2">
+                            ${item.title}
+                        </h3>
+                        <p class="text-silver text-xs font-light leading-relaxed flex-1 mb-5">
+                            ${item.excerpt}
+                        </p>
+                        <div class="pt-3.5 border-t border-[#1f1f1f] flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-silver group-hover:text-white transition-colors">
+                            <span>Lihat Detail</span>
+                            <i class="fa-solid fa-arrow-right-long group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', () => openModal(item));
+                contentGrid.appendChild(card);
+            });
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-white', 'text-black', 'border-white');
+                    b.classList.add('bg-transparent', 'text-silver', 'border-[#262626]');
+                });
+                btn.classList.remove('bg-transparent', 'text-silver', 'border-[#262626]');
+                btn.classList.add('bg-white', 'text-black', 'border-white');
+
+                renderContent(btn.dataset.filter);
+            });
+        });
+
+        renderContent('all');
+
+        // 3. Modal Logic
+        const contentModal = document.getElementById('contentModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const closeModalBtnBottom = document.getElementById('closeModalBtnBottom');
+
+        function openModal(item) {
+            document.getElementById('modalCategory').textContent = item.category;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalDate').textContent = item.date;
+            document.getElementById('modalImage').src = item.image;
+            document.getElementById('modalDescription').textContent = item.fullText;
+            contentModal.classList.remove('hidden');
+            contentModal.classList.add('flex');
+        }
+
+        function closeModal() {
+            contentModal.classList.add('hidden');
+            contentModal.classList.remove('flex');
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        closeModalBtnBottom.addEventListener('click', closeModal);
+        contentModal.addEventListener('click', (e) => {
+            if (e.target === contentModal) closeModal();
+        });
+
+        // 4. Interactive Profile Avatar Upload
+        const avatarInput = document.getElementById('avatarInput');
+        const profileAvatar = document.getElementById('profileAvatar');
+
+        avatarInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                profileAvatar.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+       
+
+        // 7. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 8. Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+        // Simpan & muat foto profil dari localStorage
+const profileImg = document.getElementById('profileAvatar');
+const fileInput = document.getElementById('avatarInput');
+
+if (profileImg && fileInput) {
+  // 1. Muat foto tersimpan saat halaman dibuka / di-refresh
+  const savedPhoto = localStorage.getItem('profilePhoto');
+  if (savedPhoto) {
+    profileImg.src = savedPhoto;
+  }
+
+  // 2. Simpan foto baru ke localStorage saat dipilih
+  fileInput.addEventListener('change', function (e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function (event) {
+      const base64Image = event.target.result;
+      profileImg.src = base64Image;
+      try {
+        localStorage.setItem('profilePhoto', base64Image);
+      } catch (err) {
+        alert('Ukuran foto terlalu besar untuk disimpan di browser. Coba pakai foto yang lebih kecil.');
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+    </script>
+    <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    onSnapshot,
+    query,
+    orderBy,
+    limit,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  // Isi konfigurasi proyek Firebase kamu di bawah ini
+  const MANUAL_FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCYhBDdaP8mHYrJMCZs8FqpwDXoeZ9cRC4",
+    authDomain: "rinso-78674.firebaseapp.com",
+    projectId: "rinso-78674",
+    storageBucket: "rinso-78674.firebasestorage.app",
+    messagingSenderId: "321620111518",
+    appId: "1:321620111518:web:5f3d155a01559e6a4d4b8f"
+  };
+
+  const COLLECTION_NAME = "openLetters";
+  const MAX_NAME_LEN = 40;
+  const MAX_MSG_LEN = 400;
+
+  const form = document.getElementById("guestbookForm");
+  const nameInput = document.getElementById("guestName");
+  const msgInput = document.getElementById("guestMessage");
+  const nameCount = document.getElementById("guestNameCount");
+  const msgCount = document.getElementById("guestMessageCount");
+  const submitBtn = document.getElementById("guestbookSubmitBtn");
+  const noticeEl = document.getElementById("guestbookNotice");
+  const entriesEl = document.getElementById("guestbookEntries");
+
+  let noticeTimer = null;
+
+  function showNotice(text, isError = false) {
+    if (!noticeEl) return;
+    noticeEl.textContent = text;
+    noticeEl.className = isError
+      ? "mt-4 p-3 rounded-lg bg-black border border-zinc-600 font-mono text-xs text-zinc-200"
+      : "mt-4 p-3 rounded-lg bg-black border border-[#1f1f1f] font-mono text-xs text-white";
+    noticeEl.classList.remove("hidden");
+
+    if (noticeTimer) clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => {
+      noticeEl.classList.add("hidden");
+    }, 3500);
+  }
+
+  function updateCounters() {
+    if (nameInput && nameCount) {
+      nameCount.textContent = `${nameInput.value.length} / ${MAX_NAME_LEN}`;
+    }
+    if (msgInput && msgCount) {
+      msgCount.textContent = `${msgInput.value.length} / ${MAX_MSG_LEN}`;
+    }
+  }
+
+  function formatTime(ts) {
+    if (!ts || typeof ts.toDate !== "function") return "Baru saja";
+    const date = ts.toDate();
+    return new Intl.DateTimeFormat("id-ID", {
+      day: "2-digit",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit"
+    }).format(date);
+  }
+
+  function renderEntries(docs) {
+    if (!entriesEl) return;
+    entriesEl.innerHTML = "";
+
+    if (!docs.length) {
+      const empty = document.createElement("div");
+      empty.className = "p-3.5 rounded-lg bg-black border border-[#1f1f1f] text-xs font-mono text-zinc-500";
+      empty.textContent = "Belum ada pesan masuk.";
+      entriesEl.appendChild(empty);
+      return;
+    }
+
+    for (const docSnap of docs) {
+      const data = docSnap.data() || {};
+      const cleanName =
+        typeof data.name === "string" && data.name.trim()
+          ? data.name.trim().slice(0, MAX_NAME_LEN)
+          : "Anonim";
+      const cleanMsg =
+        typeof data.message === "string"
+          ? data.message.trim().slice(0, MAX_MSG_LEN)
+          : "";
+
+      if (!cleanMsg) continue;
+
+      const card = document.createElement("div");
+      card.className = "p-3.5 rounded-lg bg-black border border-[#1f1f1f] text-xs";
+
+      const meta = document.createElement("div");
+      meta.className = "flex justify-between items-center gap-2 font-mono text-[10px] text-zinc-500 mb-1.5";
+
+      const authorSpan = document.createElement("span");
+      authorSpan.className = "text-white font-medium truncate";
+      authorSpan.textContent = cleanName;
+
+      const timeSpan = document.createElement("span");
+      timeSpan.className = "shrink-0";
+      timeSpan.textContent = formatTime(data.createdAt);
+
+      meta.appendChild(authorSpan);
+      meta.appendChild(timeSpan);
+
+      const bodyP = document.createElement("p");
+      bodyP.className = "text-zinc-300 font-light whitespace-pre-line break-words";
+      bodyP.textContent = cleanMsg;
+
+      card.appendChild(meta);
+      card.appendChild(bodyP);
+      entriesEl.appendChild(card);
+    }
+  }
+
+  function hasValidConfig(cfg) {
+    return (
+      cfg &&
+      typeof cfg.apiKey === "string" &&
+      !cfg.apiKey.startsWith("YOUR_") &&
+      typeof cfg.projectId === "string" &&
+      !cfg.projectId.startsWith("YOUR_")
+    );
+  }
+
+  nameInput?.addEventListener("input", updateCounters);
+  msgInput?.addEventListener("input", updateCounters);
+  updateCounters();
+
+  if (!hasValidConfig(MANUAL_FIREBASE_CONFIG)) {
+    if (entriesEl) {
+      entriesEl.innerHTML = "";
+      const info = document.createElement("div");
+      info.className = "p-3.5 rounded-lg bg-black border border-[#1f1f1f] text-xs font-mono text-zinc-400";
+      info.textContent = "Lengkapi MANUAL_FIREBASE_CONFIG terlebih dahulu untuk mengaktifkan buku tamu real-time.";
+      entriesEl.appendChild(info);
+    }
+
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      showNotice("Konfigurasi Firebase belum diisi.", true);
+    });
+  } else {
+    const app = initializeApp(MANUAL_FIREBASE_CONFIG);
+    const db = getFirestore(app);
+    const lettersRef = collection(db, COLLECTION_NAME);
+    const lettersQuery = query(lettersRef, orderBy("createdAt", "desc"), limit(50));
+
+    onSnapshot(
+      lettersQuery,
+      (snapshot) => {
+        renderEntries(snapshot.docs);
+      },
+      (err) => {
+        console.error("Firestore onSnapshot error:", err);
+        if (entriesEl) {
+          entriesEl.innerHTML = "";
+          const errBox = document.createElement("div");
+          errBox.className = "p-3.5 rounded-lg bg-black border border-[#1f1f1f] text-xs font-mono text-zinc-400";
+          errBox.textContent = "Gagal memuat pesan dari Firestore.";
+          entriesEl.appendChild(errBox);
+        }
+      }
+    );
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const rawName = (nameInput?.value || "").trim().slice(0, MAX_NAME_LEN);
+      const rawMsg = (msgInput?.value || "").trim().slice(0, MAX_MSG_LEN);
+
+      if (!rawMsg) {
+        showNotice("Pesan tidak boleh kosong.", true);
+        msgInput?.focus();
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+      }
+
+      try {
+        await addDoc(lettersRef, {
+          name: rawName || "Anonim",
+          message: rawMsg,
+          createdAt: serverTimestamp()
+        });
+
+        if (msgInput) msgInput.value = "";
+        updateCounters();
+        showNotice("Pesanmu berhasil ditambahkan ke open letters.");
+      } catch (err) {
+        console.error("Firestore addDoc error:", err);
+        showNotice("Gagal mengirim pesan. Cek aturan Firestore atau koneksi.", true);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit";
+        }
+      }
+    });
+  }
+</script>
+</body>
+</html>
