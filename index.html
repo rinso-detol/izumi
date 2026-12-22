@@ -115,6 +115,26 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #52525b;
         }
+        #modalImageContainer {
+  overflow: visible;
+  position: relative;
+}
+
+#modalImage.achievement-zoom-img {
+  object-fit: contain;
+  max-height: 65vh;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  z-index: 10;
+}
+
+#modalImageContainer:hover #modalImage.achievement-zoom-img,
+#modalImage.achievement-zoom-img:hover {
+  transform: scale(1.2);
+  filter: grayscale(0%) contrast(100%) !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
+  z-index: 30;
+}
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-white selection:text-black">
