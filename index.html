@@ -118,21 +118,25 @@
       #modalImageContainer {
   overflow: visible;
   position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 #modalImage.achievement-zoom-img {
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease, box-shadow 0.3s ease, width 0.3s ease, height 0.3s ease;
+  max-width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  transform-origin: center center;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), filter 0.28s ease, box-shadow 0.28s ease;
   position: relative;
   z-index: 10;
 }
 
 #modalImageContainer:hover #modalImage.achievement-zoom-img,
 #modalImage.achievement-zoom-img:hover {
-  transform: scale(1.15);
-  max-width: 90vw;
-  max-height: 85vh;
   filter: grayscale(0%) contrast(100%) !important;
-  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.78);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
   z-index: 30;
 }
     </style>
@@ -635,28 +639,27 @@ if (item.youtubeEmbed) {
 } else {
   if (modalImageContainer) modalImageContainer.classList.remove('hidden');
   modalImage.src = item.image;
-       if (item.category === 'achievements') {
+      if (item.category === 'achievements') {
       modalImage.classList.add('achievement-zoom-img');
       modalImage.onload = () => {
-        const targetW = Math.min(modalImage.naturalWidth, window.innerWidth * 0.9);
-        const targetH = Math.min(modalImage.naturalHeight, window.innerHeight * 0.85);
-        modalImage.dataset.origW = targetW;
-        modalImage.dataset.origH = targetH;
+        const natW = modalImage.naturalWidth || 1;
+        const natH = modalImage.naturalHeight || 1;
+        const maxW = window.innerWidth * 0.8;
+        const maxH = window.innerHeight * 0.65;
+        const ratio = Math.min(maxW / natW, maxH / natH, 1.25);
+
+        modalImage.dataset.zoomScale = ratio.toFixed(3);
       };
       modalImage.onmouseenter = () => {
-        if (modalImage.dataset.origW) {
-          modalImage.style.width = modalImage.dataset.origW + 'px';
-          modalImage.style.height = modalImage.dataset.origH + 'px';
-        }
+        const s = modalImage.dataset.zoomScale || '1.15';
+        modalImage.style.transform = `scale(${s})`;
       };
       modalImage.onmouseleave = () => {
-        modalImage.style.width = '';
-        modalImage.style.height = '';
+        modalImage.style.transform = '';
       };
     } else {
       modalImage.classList.remove('achievement-zoom-img');
-      modalImage.style.width = '';
-      modalImage.style.height = '';
+      modalImage.style.transform = '';
       modalImage.onload = null;
       modalImage.onmouseenter = null;
       modalImage.onmouseleave = null;
