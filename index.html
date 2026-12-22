@@ -115,24 +115,24 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #52525b;
         }
-        #modalImageContainer {
+      #modalImageContainer {
   overflow: visible;
   position: relative;
 }
 
 #modalImage.achievement-zoom-img {
-  object-fit: contain;
-  max-height: 65vh;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease, box-shadow 0.3s ease, width 0.3s ease, height 0.3s ease;
   position: relative;
   z-index: 10;
 }
 
 #modalImageContainer:hover #modalImage.achievement-zoom-img,
 #modalImage.achievement-zoom-img:hover {
-  transform: scale(1.2);
+  transform: scale(1.15);
+  max-width: 90vw;
+  max-height: 85vh;
   filter: grayscale(0%) contrast(100%) !important;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.78);
   z-index: 30;
 }
     </style>
@@ -637,8 +637,29 @@ if (item.youtubeEmbed) {
   modalImage.src = item.image;
        if (item.category === 'achievements') {
       modalImage.classList.add('achievement-zoom-img');
+      modalImage.onload = () => {
+        const targetW = Math.min(modalImage.naturalWidth, window.innerWidth * 0.9);
+        const targetH = Math.min(modalImage.naturalHeight, window.innerHeight * 0.85);
+        modalImage.dataset.origW = targetW;
+        modalImage.dataset.origH = targetH;
+      };
+      modalImage.onmouseenter = () => {
+        if (modalImage.dataset.origW) {
+          modalImage.style.width = modalImage.dataset.origW + 'px';
+          modalImage.style.height = modalImage.dataset.origH + 'px';
+        }
+      };
+      modalImage.onmouseleave = () => {
+        modalImage.style.width = '';
+        modalImage.style.height = '';
+      };
     } else {
       modalImage.classList.remove('achievement-zoom-img');
+      modalImage.style.width = '';
+      modalImage.style.height = '';
+      modalImage.onload = null;
+      modalImage.onmouseenter = null;
+      modalImage.onmouseleave = null;
     }
   }
             document.getElementById('modalDescription').textContent = item.fullText;
