@@ -641,14 +641,12 @@ if (item.youtubeEmbed) {
   modalImage.src = item.image;
       if (item.category === 'achievements') {
       modalImage.classList.add('achievement-zoom-img');
-      modalImage.onload = () => {
+     modalImage.onload = () => {
         const natW = modalImage.naturalWidth || 1;
         const natH = modalImage.naturalHeight || 1;
-        const maxW = window.innerWidth * 0.8;
-        const maxH = window.innerHeight * 0.65;
-        const ratio = Math.min(maxW / natW, maxH / natH, 1.25);
-
-        modalImage.dataset.zoomScale = ratio.toFixed(3);
+        const aspectRatio = natW / natH;
+        const zoomScale = aspectRatio > 1.3 ? 1.15 : 1.18;
+        modalImage.dataset.zoomScale = zoomScale.toFixed(2);
       };
       modalImage.onmouseenter = () => {
         const s = modalImage.dataset.zoomScale || '1.15';
