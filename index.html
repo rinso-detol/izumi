@@ -466,7 +466,10 @@
             </div>
             <p id="modalDescription" class="text-silver text-sm font-light leading-relaxed mb-7">
                 Deskripsi lengkap konten.
-            </p>
+         </p>
+             <a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-block mb-5 text-sm underline text-white">
+  Buka di Scratch
+</a>
             <button id="closeModalBtnBottom" class="w-full py-2.5 rounded-lg border border-[#262626] hover:border-white text-white font-mono text-xs uppercase tracking-widest transition-colors">
                 Tutup
             </button>
@@ -482,16 +485,16 @@
                 title: "Rappy Bird",
                 category: "project",
                 date: "11 Des 2025",
-                image: "https://scratch.mit.edu/projects/1253074113/fullscreen/",
+                image: "https://i.pinimg.com/736x/64/37/3e/64373e1795e86fb697f1a52db63a4a7c.jpg",
                 excerpt: "Exploring interactive game development through Scratch, focusing on game mechanics, sprite animation, and basic programming logic.",
-                fullText: "this project features a collection of interactive games developed using scratch, exploring basic programming logic, sprite animation, game mechanics, and player interaction."
-            },
+                fullText: "this project features a collection of interactive games developed using scratch, exploring basic programming logic, sprite animation, game mechanics, and player interac...",
+externalLink: "https://scratch.mit.edu/projects/1253074113/fullscreen/",
             {
     id: 2,
     title: "Pubg",
     category: "games",
     date: "29 Jan 2025",
-    image: "https://placehold.co/600x400/0a0a0a/71717a?text=NOTES+04",
+    image: "https://i.pinimg.com/736x/c3/42/1c/c3421c027e3620e423181f7fc9b4f8fd.jpg",
     excerpt: "seputar highlight aja",
     fullText: "cuma pemula mas",
     youtubeEmbed: "https://www.youtube.com/embed/v5duqlTMfeE?si=N8ImgkLFA9XhPttK" 
@@ -614,6 +617,16 @@ if (item.youtubeEmbed) {
 }
             document.getElementById('modalDescription').textContent = item.fullText;
             const modalVideo = document.getElementById('modalVideo');
+            const modalLink = document.getElementById('modalExternalLink');
+if (modalLink) {
+  if (item.externalLink) {
+    modalLink.href = item.externalLink;
+    modalLink.classList.remove('hidden');
+  } else {
+    modalLink.href = '#';
+    modalLink.classList.add('hidden');
+  }
+}
 if (modalVideo) {
   if (item.youtubeEmbed) {
     modalVideo.innerHTML = `
