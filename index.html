@@ -460,6 +460,7 @@
             </span>
             <h3 id="modalTitle" class="font-display text-2xl font-medium text-white mb-1">Judul Konten</h3>
             <p id="modalDate" class="font-mono text-[11px] text-muted mb-5">Tanggal</p>
+            <div id="modalVideo"></div>
             <div class="w-full h-48 mb-5 overflow-hidden rounded-xl border border-[#1f1f1f]">
                 <img id="modalImage" src="" alt="" class="w-full h-full object-cover grayscale contrast-110">
             </div>
@@ -493,7 +494,7 @@
     image: "https://placehold.co/600x400/0a0a0a/71717a?text=NOTES+04",
     excerpt: "seputar highlight aja",
     fullText: "cuma pemula mas",
-    youtubeEmbed: "src=https://www.youtube.com/embed/v5duqlTMfeE?si=N8ImgkLFA9XhPttK" 
+    youtubeEmbed: "https://www.youtube.com/embed/v5duqlTMfeE?si=N8ImgkLFA9XhPttK" 
   },
             {
                 id: 3,
@@ -603,11 +604,31 @@
             document.getElementById('modalDate').textContent = item.date;
             document.getElementById('modalImage').src = item.image;
             document.getElementById('modalDescription').textContent = item.fullText;
+            const modalVideo = document.getElementById('modalVideo');
+if (modalVideo) {
+  if (item.youtubeEmbed) {
+    modalVideo.innerHTML = `
+      <div style="position: relative; width: 100%; padding-bottom: 56.25%; margin-bottom: 16px;">
+        <iframe
+          src="${item.youtubeEmbed}"
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; border-radius: 8px;"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>`;
+  } else {
+    modalVideo.innerHTML = '';
+  }
+}
             contentModal.classList.remove('hidden');
             contentModal.classList.add('flex');
         }
 
         function closeModal() {
+            const modalVideo = document.getElementById('modalVideo');
+  if (modalVideo) {
+    modalVideo.innerHTML = '';
+  }
             contentModal.classList.add('hidden');
             contentModal.classList.remove('flex');
         }
