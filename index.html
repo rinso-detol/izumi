@@ -461,7 +461,7 @@
             <h3 id="modalTitle" class="font-display text-2xl font-medium text-white mb-1">Judul Konten</h3>
             <p id="modalDate" class="font-mono text-[11px] text-muted mb-5">Tanggal</p>
             <div id="modalVideo"></div>
-            <div class="w-full h-48 mb-5 overflow-hidden rounded-xl border border-[#1f1f1f]">
+            <div id="modalImageContainer" class="w-full h-48 mb-5 overflow-hidden rounded-xl border border-[#1f1f1f]">
                 <img id="modalImage" src="" alt="" class="w-full h-full object-cover grayscale contrast-110">
             </div>
             <p id="modalDescription" class="text-silver text-sm font-light leading-relaxed mb-7">
@@ -602,7 +602,16 @@
             document.getElementById('modalCategory').textContent = item.category;
             document.getElementById('modalTitle').textContent = item.title;
             document.getElementById('modalDate').textContent = item.date;
-            document.getElementById('modalImage').src = item.image;
+           const modalImageContainer = document.getElementById('modalImageContainer');
+const modalImage = document.getElementById('modalImage');
+
+if (item.youtubeEmbed) {
+  if (modalImageContainer) modalImageContainer.classList.add('hidden');
+  modalImage.src = '';
+} else {
+  if (modalImageContainer) modalImageContainer.classList.remove('hidden');
+  modalImage.src = item.image;
+}
             document.getElementById('modalDescription').textContent = item.fullText;
             const modalVideo = document.getElementById('modalVideo');
 if (modalVideo) {
