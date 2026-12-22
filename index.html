@@ -615,7 +615,12 @@ if (item.youtubeEmbed) {
 } else {
   if (modalImageContainer) modalImageContainer.classList.remove('hidden');
   modalImage.src = item.image;
-}
+       if (item.category === 'achievements') {
+      modalImage.classList.add('achievement-zoom-img');
+    } else {
+      modalImage.classList.remove('achievement-zoom-img');
+    }
+  }
             document.getElementById('modalDescription').textContent = item.fullText;
             const modalVideo = document.getElementById('modalVideo');
             const modalLink = document.getElementById('modalExternalLink');
