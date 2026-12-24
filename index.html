@@ -142,7 +142,20 @@
 #modalImage.achievement-zoom-img:hover {
   filter: grayscale(0%) contrast(100%) !important;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
-  z-index: 30;
+  z-index: 30
+}#modalImage.no-filter-color,
+#modalImageContainer.no-filter-color img {
+  filter: none !important;
+  -webkit-filter: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+#modalImage.no-filter-color:hover,
+#modalImageContainer.no-filter-color img:hover {
+  filter: none !important;
+  -webkit-filter: none !important;
+  transform: none !important;
 }
     </style>
 </head>
@@ -642,12 +655,23 @@ const modalImage = document.getElementById('modalImage');
 if (item.youtubeEmbed) {
   if (modalImageContainer) modalImageContainer.classList.add('hidden');
   modalImage.src = '';
-} else {
-  if (modalImageContainer) modalImageContainer.classList.remove('hidden');
-  modalImage.src = item.image;
-      if (item.category === 'achievements') {
+  } else {
+    if (modalImageContainer) modalImageContainer.classList.remove('hidden');
+    modalImage.src = item.image;
+
+   if (item.id === 4) {
+      modalImage.classList.remove('achievement-zoom-img');
+      modalImage.classList.add('no-filter-color');
+      modalImage.style.transform = 'none';
+      modalImage.style.filter = 'none';
+      modalImage.onload = null;
+      modalImage.onmouseenter = null;
+      modalImage.onmouseleave = null;
+    } else if (item.category === 'achievements') {
       modalImage.classList.add('achievement-zoom-img');
-     modalImage.onload = () => {
+       modalImage.classList.remove('no-filter-color');
+      modalImage.style.filter = '';
+      modalImage.onload = () => {
         const natW = modalImage.naturalWidth || 1;
         const natH = modalImage.naturalHeight || 1;
         const aspectRatio = natW / natH;
@@ -662,13 +686,16 @@ if (item.youtubeEmbed) {
         modalImage.style.transform = '';
       };
     } else {
+       modalImage.classList.remove('no-filter-color');
       modalImage.classList.remove('achievement-zoom-img');
       modalImage.style.transform = '';
+      modalImage.style.filter = '';
       modalImage.onload = null;
       modalImage.onmouseenter = null;
       modalImage.onmouseleave = null;
     }
   }
+  
             document.getElementById('modalDescription').textContent = item.fullText;
             const modalVideo = document.getElementById('modalVideo');
             const modalLink = document.getElementById('modalExternalLink');
